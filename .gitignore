@@ -1,0 +1,52 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+.venv-test/
+.venv-verify2/
+
+# Environment variables
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Input
+input/
+
+# Output
+output/
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# pytest cache and temporary logs
+.pytest_cache/
+scholar_test_output.log
+
+# Database
+*.db
+*.json.lock
+
+# Logs
+logs/
+*.log

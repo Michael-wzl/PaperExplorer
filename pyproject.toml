@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel", "build>=0.10"]
+# Use modern setuptools build backend which supports PEP 660 editable installs
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paperexplorer"
+version = "0.1.0"
+description = "AI-powered research paper analysis, knowledge graph generation, and innovation discovery platform."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "PaperExplorer Team" }]
+
+dependencies = [
+    # --- Core ---
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "rich>=13.0",
+    "typer>=0.9",
+    "httpx>=0.25",
+    "aiofiles>=23.0",
+    "python-dotenv>=1.0",
+
+    # --- Document parsing ---
+    "PyPDF2>=3.0",
+    "pdfplumber>=0.10",
+    "python-docx>=1.0",
+    "python-pptx>=0.6",
+    "markdownify>=0.11",
+    "beautifulsoup4>=4.12",
+
+    # --- LLM & AI ---
+    "openai>=1.10",
+    "tiktoken>=0.5",
+    "langchain-core>=0.1",
+    "langchain-openai>=0.0.5",
+    "langchain-community>=0.0.10",
+
+    # --- Knowledge Graph ---
+    "networkx>=3.0",
+    "pyvis>=0.3",
+
+    # --- Scheduling ---
+    "apscheduler>=3.10",
+
+    # --- Data & Storage ---
+    "tinydb>=4.8",
+
+    # --- Web scraping ---
+    "arxiv>=2.0",
+    "feedparser>=6.0",
+    "lxml>=4.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1",
+    "mypy>=1.5",
+]
+channels = [
+    "fastapi>=0.104",
+    "uvicorn>=0.24",
+    "websockets>=12.0",
+]
+
+[project.scripts]
+# primary console script
+paperexplorer = "paperexplorer.cli:app"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.setuptools.packages.find]
+include = ["paperexplorer*"]
